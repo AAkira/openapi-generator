@@ -44,7 +44,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -98,7 +105,7 @@ No authorization required
 
 ## testEnumRefStringWithHttpInfo
 
-> ApiResponse<String> testEnumRefString testEnumRefStringWithHttpInfo(enumNonrefStringQuery, enumRefStringQuery)
+> ApiResponse<String> testEnumRefStringWithHttpInfo(enumNonrefStringQuery, enumRefStringQuery)
 
 Test query parameter(s)
 
@@ -112,7 +119,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -182,7 +196,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -238,7 +259,7 @@ No authorization required
 
 ## testQueryDatetimeDateStringWithHttpInfo
 
-> ApiResponse<String> testQueryDatetimeDateString testQueryDatetimeDateStringWithHttpInfo(datetimeQuery, dateQuery, stringQuery)
+> ApiResponse<String> testQueryDatetimeDateStringWithHttpInfo(datetimeQuery, dateQuery, stringQuery)
 
 Test query parameter(s)
 
@@ -252,7 +273,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -324,7 +352,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -380,7 +415,7 @@ No authorization required
 
 ## testQueryIntegerBooleanStringWithHttpInfo
 
-> ApiResponse<String> testQueryIntegerBooleanString testQueryIntegerBooleanStringWithHttpInfo(integerQuery, booleanQuery, stringQuery)
+> ApiResponse<String> testQueryIntegerBooleanStringWithHttpInfo(integerQuery, booleanQuery, stringQuery)
 
 Test query parameter(s)
 
@@ -394,7 +429,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -466,7 +508,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -518,7 +567,7 @@ No authorization required
 
 ## testQueryStyleDeepObjectExplodeTrueObjectWithHttpInfo
 
-> ApiResponse<String> testQueryStyleDeepObjectExplodeTrueObject testQueryStyleDeepObjectExplodeTrueObjectWithHttpInfo(queryObject)
+> ApiResponse<String> testQueryStyleDeepObjectExplodeTrueObjectWithHttpInfo(queryObject)
 
 Test query parameter(s)
 
@@ -532,7 +581,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -600,7 +656,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -652,7 +715,7 @@ No authorization required
 
 ## testQueryStyleDeepObjectExplodeTrueObjectAllOfWithHttpInfo
 
-> ApiResponse<String> testQueryStyleDeepObjectExplodeTrueObjectAllOf testQueryStyleDeepObjectExplodeTrueObjectAllOfWithHttpInfo(queryObject)
+> ApiResponse<String> testQueryStyleDeepObjectExplodeTrueObjectAllOfWithHttpInfo(queryObject)
 
 Test query parameter(s)
 
@@ -666,7 +729,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -734,7 +804,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -786,7 +863,7 @@ No authorization required
 
 ## testQueryStyleFormExplodeFalseArrayIntegerWithHttpInfo
 
-> ApiResponse<String> testQueryStyleFormExplodeFalseArrayInteger testQueryStyleFormExplodeFalseArrayIntegerWithHttpInfo(queryObject)
+> ApiResponse<String> testQueryStyleFormExplodeFalseArrayIntegerWithHttpInfo(queryObject)
 
 Test query parameter(s)
 
@@ -800,7 +877,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -868,7 +952,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -920,7 +1011,7 @@ No authorization required
 
 ## testQueryStyleFormExplodeFalseArrayStringWithHttpInfo
 
-> ApiResponse<String> testQueryStyleFormExplodeFalseArrayString testQueryStyleFormExplodeFalseArrayStringWithHttpInfo(queryObject)
+> ApiResponse<String> testQueryStyleFormExplodeFalseArrayStringWithHttpInfo(queryObject)
 
 Test query parameter(s)
 
@@ -934,7 +1025,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1002,7 +1100,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1054,7 +1159,7 @@ No authorization required
 
 ## testQueryStyleFormExplodeTrueArrayStringWithHttpInfo
 
-> ApiResponse<String> testQueryStyleFormExplodeTrueArrayString testQueryStyleFormExplodeTrueArrayStringWithHttpInfo(queryObject)
+> ApiResponse<String> testQueryStyleFormExplodeTrueArrayStringWithHttpInfo(queryObject)
 
 Test query parameter(s)
 
@@ -1068,7 +1173,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1136,7 +1248,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1188,7 +1307,7 @@ No authorization required
 
 ## testQueryStyleFormExplodeTrueObjectWithHttpInfo
 
-> ApiResponse<String> testQueryStyleFormExplodeTrueObject testQueryStyleFormExplodeTrueObjectWithHttpInfo(queryObject)
+> ApiResponse<String> testQueryStyleFormExplodeTrueObjectWithHttpInfo(queryObject)
 
 Test query parameter(s)
 
@@ -1202,7 +1321,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1270,7 +1396,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1322,7 +1455,7 @@ No authorization required
 
 ## testQueryStyleFormExplodeTrueObjectAllOfWithHttpInfo
 
-> ApiResponse<String> testQueryStyleFormExplodeTrueObjectAllOf testQueryStyleFormExplodeTrueObjectAllOfWithHttpInfo(queryObject)
+> ApiResponse<String> testQueryStyleFormExplodeTrueObjectAllOfWithHttpInfo(queryObject)
 
 Test query parameter(s)
 
@@ -1336,7 +1469,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1404,7 +1544,14 @@ Test query parameter(s)
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {
@@ -1458,7 +1605,7 @@ No authorization required
 
 ## testQueryStyleJsonSerializationObjectWithHttpInfo
 
-> ApiResponse<String> testQueryStyleJsonSerializationObject testQueryStyleJsonSerializationObjectWithHttpInfo(jsonSerializedObjectRefStringQuery, jsonSerializedObjectArrayRefStringQuery)
+> ApiResponse<String> testQueryStyleJsonSerializationObjectWithHttpInfo(jsonSerializedObjectRefStringQuery, jsonSerializedObjectArrayRefStringQuery)
 
 Test query parameter(s)
 
@@ -1472,7 +1619,14 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.ApiResponse;
 import org.openapitools.client.Configuration;
-import org.openapitools.client.models.*;
+import org.openapitools.client.model.DataQuery;
+import java.time.LocalDate;
+import java.time.Instant;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.model.StringEnumRef;
+import org.openapitools.client.model.TestQueryStyleDeepObjectExplodeTrueObjectAllOfQueryObjectParameter;
+import org.openapitools.client.model.TestQueryStyleFormExplodeTrueArrayStringQueryObjectParameter;
+import java.util.*;
 import org.openapitools.client.api.QueryApi;
 
 public class Example {

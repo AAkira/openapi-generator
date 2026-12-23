@@ -27,7 +27,6 @@ import io.swagger.v3.oas.models.parameters.RequestBody;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
-import joptsimple.internal.Strings;
 import lombok.Setter;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.ObjectUtils;
@@ -48,9 +47,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static org.openapitools.codegen.CodegenConstants.X_ONE_OF_NAME;
+import static org.openapitools.codegen.CodegenConstants.X_EXAMPLE;
+import static org.openapitools.codegen.utils.EnumUtils.getEnumValues;
+import static org.openapitools.codegen.utils.EnumUtils.hasEnumValues;
 import static org.openapitools.codegen.utils.StringUtils.camelize;
 import static org.openapitools.codegen.utils.StringUtils.underscore;
 
+/**
+ * <p>Mustache templates are located in {@code src/main/resources/rust-server/}.
+ */
 public class RustServerCodegenDeprecated extends AbstractRustCodegen implements CodegenConfig {
 
     private final Logger LOGGER = LoggerFactory.getLogger(RustServerCodegenDeprecated.class);
@@ -411,10 +417,6 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
         return mimetype.toLowerCase(Locale.ROOT).startsWith("multipart/form-data");
     }
 
-    private boolean isMimetypeOctetStream(String mimetype) {
-        return mimetype.toLowerCase(Locale.ROOT).startsWith(octetMimeType);
-    }
-
     private boolean isMimetypeMultipartRelated(String mimetype) {
         return mimetype.toLowerCase(Locale.ROOT).startsWith("multipart/related");
     }
@@ -742,6 +744,9 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
                 // Write out the type of data we actually expect this response
                 // to make.
                 if (producesXml) {
+                    // an XML response needs the XML dependency even when the operation's produces, narrowed
+                    // to a content-type variant's own media-type, no longer lists it
+                    additionalProperties.put("usesXml", true);
                     rsp.vendorExtensions.put("x-produces-xml", true);
                 } else if (producesPlainText) {
                     // Plain text means that there is not structured data in
@@ -1021,8 +1026,8 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
 
             // This is a model, so should only have an example if explicitly
             // defined.
-            if (codegenParameter.vendorExtensions != null && codegenParameter.vendorExtensions.containsKey("x-example")) {
-                codegenParameter.example = Json.pretty(codegenParameter.vendorExtensions.get("x-example"));
+            if (codegenParameter.vendorExtensions != null && codegenParameter.vendorExtensions.containsKey(X_EXAMPLE)) {
+                codegenParameter.example = Json.pretty(codegenParameter.vendorExtensions.get(X_EXAMPLE));
             } else if (!codegenParameter.required) {
                 //mandatory parameter use the example in the yaml. if no example, it is also null.
                 codegenParameter.example = null;
@@ -1213,6 +1218,10 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
                 additionalProperties.put("apiUsesUuid", true);
             }
 
+            if (prop.isByteArray) {
+                additionalProperties.put("apiUsesByteArray", true);
+            }
+
             String xmlName = modelXmlNames.get(prop.dataType);
             if (xmlName != null) {
                 prop.vendorExtensions.put("x-item-xml-name", xmlName);
@@ -1228,6 +1237,9 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
         } else if (mdl.dataType != null
                 && (mdl.dataType.startsWith("swagger::OneOf") || mdl.dataType.startsWith("swagger::AnyOf"))) {
             toStringSupport = false;
+            partialOrdSupport = false;
+        } else if (mdl.dataType != null && mdl.dataType.equals("serde_json::Value")) {
+            // Value doesn't implement PartialOrd
             partialOrdSupport = false;
         } else if (mdl.getAdditionalPropertiesType() != null) {
             toStringSupport = false;
@@ -1379,8 +1391,8 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
         if (composedSchema != null) {
             exts = composedSchema.getExtensions();
         }
-        if (exts != null && exts.containsKey("x-one-of-name")) {
-            return (String) exts.get("x-one-of-name");
+        if (exts != null && exts.containsKey(X_ONE_OF_NAME)) {
+            return (String) exts.get(X_ONE_OF_NAME);
         }
 
         List<Schema> schemas = ModelUtils.getInterfaces(composedSchema);
@@ -1408,6 +1420,7 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
      *
      * @deprecated Avoid using this - use a different mechanism instead.
      */
+    @Deprecated
     private static String stripNullable(String type) {
         if (type.startsWith("swagger::Nullable<") && type.endsWith(">")) {
             return type.substring("swagger::Nullable<".length(), type.length() - 1);
@@ -1448,7 +1461,7 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
 
             boolean unsigned = canFitIntoUnsigned(minimum, property.getExclusiveMinimum());
 
-            if (Strings.isNullOrEmpty(property.dataFormat)) {
+            if (StringUtils.isEmpty(property.dataFormat)) {
                 property.dataType = bestFittingIntegerType(minimum,
                         property.getExclusiveMinimum(),
                         maximum,
@@ -1511,6 +1524,11 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
             additionalProperties.put("apiUsesUuid", true);
         }
 
+        // If a parameter uses byte arrays, we need to set a flag.
+        if (param.isByteArray) {
+            additionalProperties.put("apiUsesByteArray", true);
+        }
+
         if (Boolean.TRUE.equals(param.isFreeFormObject)) {
             param.vendorExtensions.put("x-format-string", "{:?}");
             example = null;
@@ -1545,30 +1563,41 @@ public class RustServerCodegenDeprecated extends AbstractRustCodegen implements 
         }
             else {
             param.vendorExtensions.put("x-format-string", "{:?}");
-            if (param.example != null) {
+            // Check if this is a model-type enum (allowableValues with values list)
+            if (hasEnumValues(param.allowableValues)) {
+                List<?> values = getEnumValues(param.allowableValues);
+                if (!values.isEmpty()) {
+                    // Use the first enum value as the example.
+                    String firstEnumValue = values.get(0).toString();
+                    String enumVariant = toEnumVarName(firstEnumValue, param.dataType);
+                    example = param.dataType + "::" + enumVariant;
+                } else if (param.example != null) {
+                    example = "serde_json::from_str::<" + param.dataType + ">(r#\"" + param.example + "\"#).expect(\"Failed to parse JSON example\")";
+                }
+            } else if (param.example != null) {
                 example = "serde_json::from_str::<" + param.dataType + ">(r#\"" + param.example + "\"#).expect(\"Failed to parse JSON example\")";
             }
         }
 
         if (param.required) {
             if (example != null) {
-                param.vendorExtensions.put("x-example", example);
+                param.vendorExtensions.put(X_EXAMPLE, example);
             } else if (param.isArray) {
                 // Use the empty list if we don't have an example
-                param.vendorExtensions.put("x-example", "&Vec::new()");
+                param.vendorExtensions.put(X_EXAMPLE, "&Vec::new()");
             } else {
                 // If we don't have an example that we can provide, we need to disable the client example, as it won't build.
-                param.vendorExtensions.put("x-example", "???");
+                param.vendorExtensions.put(X_EXAMPLE, "???");
                 op.vendorExtensions.put("x-no-client-example", Boolean.TRUE);
             }
         } else if ((param.dataFormat != null) && (("date-time".equals(param.dataFormat)) || ("date".equals(param.dataFormat)))) {
             param.vendorExtensions.put("x-format-string", "{:?}");
-            param.vendorExtensions.put("x-example", "None");
+            param.vendorExtensions.put(X_EXAMPLE, "None");
         } else {
             // Not required, so override the format string and example
             param.vendorExtensions.put("x-format-string", "{:?}");
             String exampleString = (example != null) ? "Some(" + example + ")" : "None";
-            param.vendorExtensions.put("x-example", exampleString);
+            param.vendorExtensions.put(X_EXAMPLE, exampleString);
         }
     }
 

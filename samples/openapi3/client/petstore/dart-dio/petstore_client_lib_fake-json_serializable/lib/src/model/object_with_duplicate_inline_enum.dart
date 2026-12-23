@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:openapi/src/model/date_serializer.dart';
 
 part 'object_with_duplicate_inline_enum.g.dart';
 
@@ -29,7 +30,7 @@ class ObjectWithDuplicateInlineEnum {
     name: r'attribute',
     required: false,
     includeIfNull: false,
-  unknownEnumValue: Set<ObjectWithDuplicateInlineEnumAttributeEnum>.unknownDefaultOpenApi,
+  unknownEnumValue: ObjectWithDuplicateInlineEnumAttributeEnum.unknownDefaultOpenApi,
   )
 
 
@@ -57,7 +58,6 @@ class ObjectWithDuplicateInlineEnum {
   }
 
 }
-
 
 enum ObjectWithDuplicateInlineEnumAttributeEnum {
 @JsonValue(r'value_one')

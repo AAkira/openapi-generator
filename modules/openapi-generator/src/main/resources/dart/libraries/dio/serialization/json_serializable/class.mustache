@@ -6,6 +6,9 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 {{/useEquatable}}
 {{#useDateLibCore}}import 'package:{{pubName}}/{{sourceFolder}}/{{modelPackage}}/date_serializer.dart';{{/useDateLibCore}}
+{{#useOptional}}
+import 'package:{{pubName}}/src/optional.dart';
+{{/useOptional}}
 
 part '{{classFilename}}.g.dart';
 
@@ -50,16 +53,27 @@ class {{{classname}}} {
   @Deprecated('{{{name}}} has been deprecated')
   {{/deprecated}}
   {{^isBinary}}
-  @JsonKey(
+{{^required}}{{#useOptional}}  @OptionalConverter()
+{{/useOptional}}{{/required}}  @JsonKey(
     {{#defaultValue}}defaultValue: {{{defaultValue}}},{{/defaultValue}}
     name: r'{{{baseName}}}',
     required: {{#required}}true{{/required}}{{^required}}false{{/required}},
-    includeIfNull: {{#required}}{{#isNullable}}true{{/isNullable}}{{^isNullable}}false{{/isNullable}}{{/required}}{{^required}}false{{/required}},
-  {{#isEnumOrRef}}
+    includeIfNull: {{#required}}{{#isNullable}}true{{/isNullable}}{{^isNullable}}false{{/isNullable}}{{/required}}{{^required}}false{{/required}},{{^required}}{{#useOptional}}
+    readValue: readOptionalValue,{{/useOptional}}{{/required}}
   {{#enumUnknownDefaultCase}}
+  {{#isArray}}
+  {{#items.isEnumOrRef}}
+  unknownEnumValue: {{{items.datatypeWithEnum}}}.unknownDefaultOpenApi,
+  {{/items.isEnumOrRef}}
+  {{/isArray}}
+  {{^isArray}}
+  {{^isMap}}
+  {{#isEnumOrRef}}
   unknownEnumValue: {{{datatypeWithEnum}}}.unknownDefaultOpenApi,
-  {{/enumUnknownDefaultCase}}
   {{/isEnumOrRef}}
+  {{/isMap}}
+  {{/isArray}}
+  {{/enumUnknownDefaultCase}}
   )
   {{/isBinary}}
   {{#isBinary}}
@@ -69,15 +83,19 @@ class {{{classname}}} {
   {{#isDate}}
   @DateSerializer()
   {{/isDate}}
-  {{#isArray}}{{#items}}{{#isDate}}
+  {{#isArray}}
+  {{#items}}
+  {{#isDate}}
   @DateSerializer()
-  {{/isDate}}{{/items}}{{/isArray}}
+  {{/isDate}}
+  {{/items}}
+  {{/isArray}}
 
   {{#required}}
   {{#finalProperties}}final {{/finalProperties}}{{{datatypeWithEnum}}}{{#isNullable}}?{{/isNullable}} {{{name}}};
   {{/required}}
   {{^required}}
-  {{#finalProperties}}final {{/finalProperties}}{{{datatypeWithEnum}}}? {{{name}}};
+  {{#finalProperties}}final {{/finalProperties}}{{{datatypeWithEnum}}}{{^useOptional}}?{{/useOptional}} {{{name}}};
   {{/required}}
 
 

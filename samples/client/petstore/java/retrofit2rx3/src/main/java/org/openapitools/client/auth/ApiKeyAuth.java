@@ -1,6 +1,6 @@
 /*
  * OpenAPI Petstore
- * This spec is mainly for testing Petstore server and contains fake endpoints, models. Please do not use this for any other purpose. Special characters: \" \\
+ * This is a sample server Petstore server. For this sample, you can use the api key `special-key` to test the authorization filters.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -16,7 +16,6 @@ package org.openapitools.client.auth;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.util.Locale;
 
 import okhttp3.Interceptor;
 import okhttp3.Request;
@@ -78,7 +77,7 @@ public class ApiKeyAuth implements Interceptor {
                     .build();
         } else if ("cookie".equals(location)) {
             request = request.newBuilder()
-                    .addHeader("Cookie", String.format(Locale.ROOT, "%s=%s", paramName, apiKey))
+                    .addHeader("Cookie", String.format(java.util.Locale.ROOT, "%s=%s", paramName, apiKey))
                     .build();
         }
         return chain.proceed(request);

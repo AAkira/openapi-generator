@@ -41,22 +41,6 @@ class FooRefTest {
     }
 
     /**
-     * Test the property 'name'
-     */
-    @Test
-    void nameTest() {
-        // TODO: test name
-    }
-
-    /**
-     * Test the property 'atReferredType'
-     */
-    @Test
-    void atReferredTypeTest() {
-        // TODO: test atReferredType
-    }
-
-    /**
      * Test the property 'href'
      */
     @Test
@@ -94,6 +78,30 @@ class FooRefTest {
     @Test
     void atTypeTest() {
         // TODO: test atType
+    }
+
+    /**
+     * Test the property 'name'
+     */
+    @Test
+    void nameTest() {
+        // TODO: test name
+    }
+
+    /**
+     * Test the property 'atReferredType'
+     */
+    @Test
+    void atReferredTypeTest() {
+        // TODO: test atReferredType
+    }
+
+    /**
+     * Test the property 'foorefPropA'
+     */
+    @Test
+    void foorefPropATest() {
+        // TODO: test foorefPropA
     }
 
 }

@@ -80,4 +80,20 @@ class FooTest {
         // TODO: test atType
     }
 
+    /**
+     * Test the property 'fooPropA'
+     */
+    @Test
+    void fooPropATest() {
+        // TODO: test fooPropA
+    }
+
+    /**
+     * Test the property 'fooPropB'
+     */
+    @Test
+    void fooPropBTest() {
+        // TODO: test fooPropB
+    }
+
 }

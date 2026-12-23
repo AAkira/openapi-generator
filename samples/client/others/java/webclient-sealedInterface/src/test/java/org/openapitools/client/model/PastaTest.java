@@ -80,4 +80,12 @@ class PastaTest {
         // TODO: test atType
     }
 
+    /**
+     * Test the property 'vendor'
+     */
+    @Test
+    void vendorTest() {
+        // TODO: test vendor
+    }
+
 }

@@ -42,14 +42,6 @@ class PizzaSpezialeTest {
     }
 
     /**
-     * Test the property 'pizzaSize'
-     */
-    @Test
-    void pizzaSizeTest() {
-        // TODO: test pizzaSize
-    }
-
-    /**
      * Test the property 'href'
      */
     @Test
@@ -87,6 +79,22 @@ class PizzaSpezialeTest {
     @Test
     void atTypeTest() {
         // TODO: test atType
+    }
+
+    /**
+     * Test the property 'pizzaSize'
+     */
+    @Test
+    void pizzaSizeTest() {
+        // TODO: test pizzaSize
+    }
+
+    /**
+     * Test the property 'toppings'
+     */
+    @Test
+    void toppingsTest() {
+        // TODO: test toppings
     }
 
 }
