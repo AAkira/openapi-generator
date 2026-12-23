@@ -12,4 +12,6 @@ lib/src/auth/basic_auth.dart
 lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/deserialize.dart
+lib/src/model/date.dart
+lib/src/model/date_serializer.dart
 pubspec.yaml

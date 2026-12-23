@@ -1,11 +1,23 @@
 #![allow(unused_qualifications)]
 
+#[cfg(feature = "server")]
 use http::HeaderValue;
 use validator::Validate;
 
 #[cfg(feature = "server")]
 use crate::header;
 use crate::{models, types::*};
+
+#[cfg(feature = "server")]
+#[allow(dead_code)]
+pub type SSE = std::pin::Pin<
+    std::boxed::Box<
+        dyn futures_util::Stream<
+                Item = std::result::Result<axum::response::sse::Event, std::convert::Infallible>,
+            > + std::marker::Send
+            + std::marker::Sync,
+    >,
+>;
 
 #[allow(dead_code)]
 fn from_validation_error(e: validator::ValidationError) -> validator::ValidationErrors {
@@ -14,9 +26,21 @@ fn from_validation_error(e: validator::ValidationError) -> validator::Validation
     errs
 }
 
+/// XSS detection relies on `ammonia`, which is only pulled in by the `server` feature.
+/// Without it (e.g. models-only WASM builds), values are never flagged as HTML.
+#[cfg(feature = "server")]
+fn contains_html(v: &str) -> bool {
+    ammonia::is_html(v)
+}
+
+#[cfg(not(feature = "server"))]
+fn contains_html(_v: &str) -> bool {
+    false
+}
+
 #[allow(dead_code)]
 pub fn check_xss_string(v: &str) -> std::result::Result<(), validator::ValidationError> {
-    if ammonia::is_html(v) {
+    if contains_html(v) {
         std::result::Result::Err(validator::ValidationError::new("xss detected"))
     } else {
         std::result::Result::Ok(())
@@ -25,7 +49,7 @@ pub fn check_xss_string(v: &str) -> std::result::Result<(), validator::Validatio
 
 #[allow(dead_code)]
 pub fn check_xss_vec_string(v: &[String]) -> std::result::Result<(), validator::ValidationError> {
-    if v.iter().any(|i| ammonia::is_html(i)) {
+    if v.iter().any(|i| contains_html(i)) {
         std::result::Result::Err(validator::ValidationError::new("xss detected"))
     } else {
         std::result::Result::Ok(())
@@ -36,7 +60,7 @@ pub fn check_xss_vec_string(v: &[String]) -> std::result::Result<(), validator::
 pub fn check_xss_map_string(
     v: &std::collections::HashMap<String, String>,
 ) -> std::result::Result<(), validator::ValidationError> {
-    if v.keys().any(|k| ammonia::is_html(k)) || v.values().any(|v| ammonia::is_html(v)) {
+    if v.keys().any(|k| contains_html(k)) || v.values().any(|v| contains_html(v)) {
         std::result::Result::Err(validator::ValidationError::new("xss detected"))
     } else {
         std::result::Result::Ok(())
@@ -50,7 +74,7 @@ pub fn check_xss_map_nested<T>(
 where
     T: validator::Validate,
 {
-    if v.keys().any(|k| ammonia::is_html(k)) || v.values().any(|v| v.validate().is_err()) {
+    if v.keys().any(|k| contains_html(k)) || v.values().any(|v| v.validate().is_err()) {
         std::result::Result::Err(validator::ValidationError::new("xss detected"))
     } else {
         std::result::Result::Ok(())
@@ -61,7 +85,7 @@ where
 pub fn check_xss_map<T>(
     v: &std::collections::HashMap<String, T>,
 ) -> std::result::Result<(), validator::ValidationError> {
-    if v.keys().any(|k| ammonia::is_html(k)) {
+    if v.keys().any(|k| contains_html(k)) {
         std::result::Result::Err(validator::ValidationError::new("xss detected"))
     } else {
         std::result::Result::Ok(())
@@ -70,6 +94,7 @@ pub fn check_xss_map<T>(
 
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, validator::Validate)]
 #[cfg_attr(feature = "conversion", derive(frunk::LabelledGeneric))]
+#[serde(deny_unknown_fields)]
 pub struct Goodbye {
     /// Note: inline enums are not fully supported by openapi-generator
     #[serde(default = "Goodbye::_name_for_op")]
@@ -159,14 +184,11 @@ impl std::str::FromStr for Goodbye {
             if let Some(key) = key_result {
                 #[allow(clippy::match_single_binding)]
                 match key {
-                    #[allow(clippy::redundant_clone)]
-                    "op" => intermediate_rep.op.push(
-                        <String as std::str::FromStr>::from_str(val).map_err(|x| x.to_string())?,
-                    ),
+                    "op" => intermediate_rep.op.push(val.to_string()),
                     #[allow(clippy::redundant_clone)]
                     "d" => intermediate_rep.d.push(
                         <models::GoodbyeD as std::str::FromStr>::from_str(val)
-                            .map_err(|x| x.to_string())?,
+                            .map_err(|_| String::from("can not parse data"))?,
                     ),
                     _ => {
                         return std::result::Result::Err(
@@ -304,10 +326,7 @@ impl std::str::FromStr for GoodbyeD {
             if let Some(key) = key_result {
                 #[allow(clippy::match_single_binding)]
                 match key {
-                    #[allow(clippy::redundant_clone)]
-                    "goodbye_message" => intermediate_rep.goodbye_message.push(
-                        <String as std::str::FromStr>::from_str(val).map_err(|x| x.to_string())?,
-                    ),
+                    "goodbye_message" => intermediate_rep.goodbye_message.push(val.to_string()),
                     _ => {
                         return std::result::Result::Err(
                             "Unexpected key while parsing GoodbyeD".to_string(),
@@ -375,6 +394,7 @@ impl std::convert::TryFrom<HeaderValue> for header::IntoHeaderValue<GoodbyeD> {
 
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, validator::Validate)]
 #[cfg_attr(feature = "conversion", derive(frunk::LabelledGeneric))]
+#[serde(deny_unknown_fields)]
 pub struct Greeting {
     #[serde(rename = "d")]
     #[validate(nested)]
@@ -465,12 +485,9 @@ impl std::str::FromStr for Greeting {
                     #[allow(clippy::redundant_clone)]
                     "d" => intermediate_rep.d.push(
                         <models::GreetingD as std::str::FromStr>::from_str(val)
-                            .map_err(|x| x.to_string())?,
+                            .map_err(|_| String::from("can not parse data"))?,
                     ),
-                    #[allow(clippy::redundant_clone)]
-                    "op" => intermediate_rep.op.push(
-                        <String as std::str::FromStr>::from_str(val).map_err(|x| x.to_string())?,
-                    ),
+                    "op" => intermediate_rep.op.push(val.to_string()),
                     _ => {
                         return std::result::Result::Err(
                             "Unexpected key while parsing Greeting".to_string(),
@@ -607,10 +624,7 @@ impl std::str::FromStr for GreetingD {
             if let Some(key) = key_result {
                 #[allow(clippy::match_single_binding)]
                 match key {
-                    #[allow(clippy::redundant_clone)]
-                    "greet_message" => intermediate_rep.greet_message.push(
-                        <String as std::str::FromStr>::from_str(val).map_err(|x| x.to_string())?,
-                    ),
+                    "greet_message" => intermediate_rep.greet_message.push(val.to_string()),
                     _ => {
                         return std::result::Result::Err(
                             "Unexpected key while parsing GreetingD".to_string(),
@@ -678,6 +692,7 @@ impl std::convert::TryFrom<HeaderValue> for header::IntoHeaderValue<GreetingD> {
 
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, validator::Validate)]
 #[cfg_attr(feature = "conversion", derive(frunk::LabelledGeneric))]
+#[serde(deny_unknown_fields)]
 pub struct Hello {
     /// Note: inline enums are not fully supported by openapi-generator
     #[serde(default = "Hello::_name_for_op")]
@@ -767,14 +782,11 @@ impl std::str::FromStr for Hello {
             if let Some(key) = key_result {
                 #[allow(clippy::match_single_binding)]
                 match key {
-                    #[allow(clippy::redundant_clone)]
-                    "op" => intermediate_rep.op.push(
-                        <String as std::str::FromStr>::from_str(val).map_err(|x| x.to_string())?,
-                    ),
+                    "op" => intermediate_rep.op.push(val.to_string()),
                     #[allow(clippy::redundant_clone)]
                     "d" => intermediate_rep.d.push(
                         <models::HelloD as std::str::FromStr>::from_str(val)
-                            .map_err(|x| x.to_string())?,
+                            .map_err(|_| String::from("can not parse data"))?,
                     ),
                     _ => {
                         return std::result::Result::Err(
@@ -910,10 +922,7 @@ impl std::str::FromStr for HelloD {
             if let Some(key) = key_result {
                 #[allow(clippy::match_single_binding)]
                 match key {
-                    #[allow(clippy::redundant_clone)]
-                    "welcome_message" => intermediate_rep.welcome_message.push(
-                        <String as std::str::FromStr>::from_str(val).map_err(|x| x.to_string())?,
-                    ),
+                    "welcome_message" => intermediate_rep.welcome_message.push(val.to_string()),
                     _ => {
                         return std::result::Result::Err(
                             "Unexpected key while parsing HelloD".to_string(),
@@ -983,10 +992,16 @@ impl std::convert::TryFrom<HeaderValue> for header::IntoHeaderValue<HelloD> {
 #[serde(tag = "op")]
 #[allow(non_camel_case_types, clippy::large_enum_variant)]
 pub enum Message {
+    #[serde(alias = "Hello")]
     Hello(models::Hello),
+    #[serde(alias = "Greeting")]
     Greeting(models::Greeting),
+    #[serde(alias = "Goodbye")]
     Goodbye(models::Goodbye),
+    #[serde(alias = "SomethingCompletelyDifferent")]
     SomethingCompletelyDifferent(models::SomethingCompletelyDifferent),
+    #[serde(alias = "yo")]
+    YoMessage(models::YoMessage),
 }
 
 impl validator::Validate for Message {
@@ -996,6 +1011,7 @@ impl validator::Validate for Message {
             Self::Greeting(v) => v.validate(),
             Self::Goodbye(v) => v.validate(),
             Self::SomethingCompletelyDifferent(v) => v.validate(),
+            Self::YoMessage(v) => v.validate(),
         }
     }
 }
@@ -1021,6 +1037,7 @@ impl serde::Serialize for Message {
             Self::Greeting(x) => x.serialize(serializer),
             Self::Goodbye(x) => x.serialize(serializer),
             Self::SomethingCompletelyDifferent(x) => x.serialize(serializer),
+            Self::YoMessage(x) => x.serialize(serializer),
         }
     }
 }
@@ -1043,6 +1060,11 @@ impl From<models::Goodbye> for Message {
 impl From<models::SomethingCompletelyDifferent> for Message {
     fn from(value: models::SomethingCompletelyDifferent) -> Self {
         Self::SomethingCompletelyDifferent(value)
+    }
+}
+impl From<models::YoMessage> for Message {
+    fn from(value: models::YoMessage) -> Self {
+        Self::YoMessage(value)
     }
 }
 
@@ -1082,5 +1104,302 @@ impl From<Vec<crate::types::Object>> for SomethingCompletelyDifferent {
 impl From<crate::types::Object> for SomethingCompletelyDifferent {
     fn from(value: crate::types::Object) -> Self {
         Self::Object(value)
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, validator::Validate)]
+#[cfg_attr(feature = "conversion", derive(frunk::LabelledGeneric))]
+pub struct YoMessage {
+    #[serde(rename = "d")]
+    #[validate(nested)]
+    pub d: models::YoMessageD,
+
+    #[serde(default = "YoMessage::_name_for_op")]
+    #[serde(serialize_with = "YoMessage::_serialize_op")]
+    #[serde(rename = "op")]
+    pub op: String,
+}
+
+impl YoMessage {
+    fn _name_for_op() -> String {
+        String::from("yo")
+    }
+
+    fn _serialize_op<S>(_: &String, s: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        s.serialize_str(&Self::_name_for_op())
+    }
+}
+
+impl YoMessage {
+    #[allow(clippy::new_without_default, clippy::too_many_arguments)]
+    pub fn new(d: models::YoMessageD) -> YoMessage {
+        YoMessage {
+            d,
+            op: Self::_name_for_op(),
+        }
+    }
+}
+
+/// Converts the YoMessage value to the Query Parameters representation (style=form, explode=false)
+/// specified in https://swagger.io/docs/specification/serialization/
+/// Should be implemented in a serde serializer
+impl std::fmt::Display for YoMessage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let params: Vec<Option<String>> = vec![
+            // Skipping d in query parameter serialization
+            Some("op".to_string()),
+            Some(self.op.to_string()),
+        ];
+
+        write!(
+            f,
+            "{}",
+            params.into_iter().flatten().collect::<Vec<_>>().join(",")
+        )
+    }
+}
+
+/// Converts Query Parameters representation (style=form, explode=false) to a YoMessage value
+/// as specified in https://swagger.io/docs/specification/serialization/
+/// Should be implemented in a serde deserializer
+impl std::str::FromStr for YoMessage {
+    type Err = String;
+
+    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
+        /// An intermediate representation of the struct to use for parsing.
+        #[derive(Default)]
+        #[allow(dead_code)]
+        struct IntermediateRep {
+            pub d: Vec<models::YoMessageD>,
+            pub op: Vec<String>,
+        }
+
+        let mut intermediate_rep = IntermediateRep::default();
+
+        // Parse into intermediate representation
+        let mut string_iter = s.split(',');
+        let mut key_result = string_iter.next();
+
+        while key_result.is_some() {
+            let val = match string_iter.next() {
+                Some(x) => x,
+                None => {
+                    return std::result::Result::Err(
+                        "Missing value while parsing YoMessage".to_string(),
+                    );
+                }
+            };
+
+            if let Some(key) = key_result {
+                #[allow(clippy::match_single_binding)]
+                match key {
+                    #[allow(clippy::redundant_clone)]
+                    "d" => intermediate_rep.d.push(
+                        <models::YoMessageD as std::str::FromStr>::from_str(val)
+                            .map_err(|_| String::from("can not parse data"))?,
+                    ),
+                    "op" => intermediate_rep.op.push(val.to_string()),
+                    _ => {
+                        return std::result::Result::Err(
+                            "Unexpected key while parsing YoMessage".to_string(),
+                        );
+                    }
+                }
+            }
+
+            // Get the next key
+            key_result = string_iter.next();
+        }
+
+        // Use the intermediate representation to return the struct
+        std::result::Result::Ok(YoMessage {
+            d: intermediate_rep
+                .d
+                .into_iter()
+                .next()
+                .ok_or_else(|| "d missing in YoMessage".to_string())?,
+            op: intermediate_rep
+                .op
+                .into_iter()
+                .next()
+                .ok_or_else(|| "op missing in YoMessage".to_string())?,
+        })
+    }
+}
+
+// Methods for converting between header::IntoHeaderValue<YoMessage> and HeaderValue
+
+#[cfg(feature = "server")]
+impl std::convert::TryFrom<header::IntoHeaderValue<YoMessage>> for HeaderValue {
+    type Error = String;
+
+    fn try_from(
+        hdr_value: header::IntoHeaderValue<YoMessage>,
+    ) -> std::result::Result<Self, Self::Error> {
+        let hdr_value = hdr_value.to_string();
+        match HeaderValue::from_str(&hdr_value) {
+            std::result::Result::Ok(value) => std::result::Result::Ok(value),
+            std::result::Result::Err(e) => std::result::Result::Err(format!(
+                r#"Invalid header value for YoMessage - value: {hdr_value} is invalid {e}"#
+            )),
+        }
+    }
+}
+
+#[cfg(feature = "server")]
+impl std::convert::TryFrom<HeaderValue> for header::IntoHeaderValue<YoMessage> {
+    type Error = String;
+
+    fn try_from(hdr_value: HeaderValue) -> std::result::Result<Self, Self::Error> {
+        match hdr_value.to_str() {
+            std::result::Result::Ok(value) => {
+                match <YoMessage as std::str::FromStr>::from_str(value) {
+                    std::result::Result::Ok(value) => {
+                        std::result::Result::Ok(header::IntoHeaderValue(value))
+                    }
+                    std::result::Result::Err(err) => std::result::Result::Err(format!(
+                        r#"Unable to convert header value '{value}' into YoMessage - {err}"#
+                    )),
+                }
+            }
+            std::result::Result::Err(e) => std::result::Result::Err(format!(
+                r#"Unable to convert header: {hdr_value:?} to string: {e}"#
+            )),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, validator::Validate)]
+#[cfg_attr(feature = "conversion", derive(frunk::LabelledGeneric))]
+pub struct YoMessageD {
+    #[serde(rename = "nickname")]
+    #[validate(custom(function = "check_xss_string"))]
+    pub nickname: String,
+}
+
+impl YoMessageD {
+    #[allow(clippy::new_without_default, clippy::too_many_arguments)]
+    pub fn new(nickname: String) -> YoMessageD {
+        YoMessageD { nickname }
+    }
+}
+
+/// Converts the YoMessageD value to the Query Parameters representation (style=form, explode=false)
+/// specified in https://swagger.io/docs/specification/serialization/
+/// Should be implemented in a serde serializer
+impl std::fmt::Display for YoMessageD {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let params: Vec<Option<String>> = vec![
+            Some("nickname".to_string()),
+            Some(self.nickname.to_string()),
+        ];
+
+        write!(
+            f,
+            "{}",
+            params.into_iter().flatten().collect::<Vec<_>>().join(",")
+        )
+    }
+}
+
+/// Converts Query Parameters representation (style=form, explode=false) to a YoMessageD value
+/// as specified in https://swagger.io/docs/specification/serialization/
+/// Should be implemented in a serde deserializer
+impl std::str::FromStr for YoMessageD {
+    type Err = String;
+
+    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
+        /// An intermediate representation of the struct to use for parsing.
+        #[derive(Default)]
+        #[allow(dead_code)]
+        struct IntermediateRep {
+            pub nickname: Vec<String>,
+        }
+
+        let mut intermediate_rep = IntermediateRep::default();
+
+        // Parse into intermediate representation
+        let mut string_iter = s.split(',');
+        let mut key_result = string_iter.next();
+
+        while key_result.is_some() {
+            let val = match string_iter.next() {
+                Some(x) => x,
+                None => {
+                    return std::result::Result::Err(
+                        "Missing value while parsing YoMessageD".to_string(),
+                    );
+                }
+            };
+
+            if let Some(key) = key_result {
+                #[allow(clippy::match_single_binding)]
+                match key {
+                    "nickname" => intermediate_rep.nickname.push(val.to_string()),
+                    _ => {
+                        return std::result::Result::Err(
+                            "Unexpected key while parsing YoMessageD".to_string(),
+                        );
+                    }
+                }
+            }
+
+            // Get the next key
+            key_result = string_iter.next();
+        }
+
+        // Use the intermediate representation to return the struct
+        std::result::Result::Ok(YoMessageD {
+            nickname: intermediate_rep
+                .nickname
+                .into_iter()
+                .next()
+                .ok_or_else(|| "nickname missing in YoMessageD".to_string())?,
+        })
+    }
+}
+
+// Methods for converting between header::IntoHeaderValue<YoMessageD> and HeaderValue
+
+#[cfg(feature = "server")]
+impl std::convert::TryFrom<header::IntoHeaderValue<YoMessageD>> for HeaderValue {
+    type Error = String;
+
+    fn try_from(
+        hdr_value: header::IntoHeaderValue<YoMessageD>,
+    ) -> std::result::Result<Self, Self::Error> {
+        let hdr_value = hdr_value.to_string();
+        match HeaderValue::from_str(&hdr_value) {
+            std::result::Result::Ok(value) => std::result::Result::Ok(value),
+            std::result::Result::Err(e) => std::result::Result::Err(format!(
+                r#"Invalid header value for YoMessageD - value: {hdr_value} is invalid {e}"#
+            )),
+        }
+    }
+}
+
+#[cfg(feature = "server")]
+impl std::convert::TryFrom<HeaderValue> for header::IntoHeaderValue<YoMessageD> {
+    type Error = String;
+
+    fn try_from(hdr_value: HeaderValue) -> std::result::Result<Self, Self::Error> {
+        match hdr_value.to_str() {
+            std::result::Result::Ok(value) => {
+                match <YoMessageD as std::str::FromStr>::from_str(value) {
+                    std::result::Result::Ok(value) => {
+                        std::result::Result::Ok(header::IntoHeaderValue(value))
+                    }
+                    std::result::Result::Err(err) => std::result::Result::Err(format!(
+                        r#"Unable to convert header value '{value}' into YoMessageD - {err}"#
+                    )),
+                }
+            }
+            std::result::Result::Err(e) => std::result::Result::Err(format!(
+                r#"Unable to convert header: {hdr_value:?} to string: {e}"#
+            )),
+        }
     }
 }

@@ -79,4 +79,20 @@ class EntityRefTest {
         // TODO: test atType
     }
 
+    /**
+     * Test the property 'name'
+     */
+    @Test
+    void nameTest() {
+        // TODO: test name
+    }
+
+    /**
+     * Test the property 'atReferredType'
+     */
+    @Test
+    void atReferredTypeTest() {
+        // TODO: test atReferredType
+    }
+
 }

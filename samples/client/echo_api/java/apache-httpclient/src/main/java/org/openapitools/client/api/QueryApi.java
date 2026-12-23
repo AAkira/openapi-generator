@@ -33,11 +33,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.StringJoiner;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.17.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.29.0-SNAPSHOT")
 public class QueryApi extends BaseApi {
 
   public QueryApi() {
@@ -308,7 +307,9 @@ public class QueryApi extends BaseApi {
     Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
     localVarQueryParameterBaseName = "query_object";
-    localVarQueryStringJoiner.add(queryObject.toUrlQueryString("query_object"));
+    if (queryObject != null) {
+      localVarQueryStringJoiner.add(queryObject.toUrlQueryString("query_object"));
+    }
     
     localVarHeaderParams.putAll(additionalHeaders);
 
@@ -379,7 +380,9 @@ public class QueryApi extends BaseApi {
     Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
     localVarQueryParameterBaseName = "query_object";
-    localVarQueryStringJoiner.add(queryObject.toUrlQueryString("query_object"));
+    if (queryObject != null) {
+      localVarQueryStringJoiner.add(queryObject.toUrlQueryString("query_object"));
+    }
     
     localVarHeaderParams.putAll(additionalHeaders);
 
@@ -589,7 +592,9 @@ public class QueryApi extends BaseApi {
     Map<String, String> localVarCookieParams = new HashMap<String, String>();
     Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "values", queryObject.getValues()));
+    if (queryObject != null) {
+      localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "values", queryObject.getValues()));
+    }
     
     localVarHeaderParams.putAll(additionalHeaders);
 
@@ -659,12 +664,14 @@ public class QueryApi extends BaseApi {
     Map<String, String> localVarCookieParams = new HashMap<String, String>();
     Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-    localVarQueryParams.addAll(apiClient.parameterToPair("id", queryObject.getId()));
-    localVarQueryParams.addAll(apiClient.parameterToPair("name", queryObject.getName()));
-    localVarQueryParams.addAll(apiClient.parameterToPair("category", queryObject.getCategory()));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "photoUrls", queryObject.getPhotoUrls()));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "tags", queryObject.getTags()));
-    localVarQueryParams.addAll(apiClient.parameterToPair("status", queryObject.getStatus()));
+    if (queryObject != null) {
+      localVarQueryParams.addAll(apiClient.parameterToPair("id", queryObject.getId()));
+      localVarQueryParams.addAll(apiClient.parameterToPair("name", queryObject.getName()));
+      localVarQueryParams.addAll(apiClient.parameterToPair("category", queryObject.getCategory()));
+      localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "photoUrls", queryObject.getPhotoUrls()));
+      localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "tags", queryObject.getTags()));
+      localVarQueryParams.addAll(apiClient.parameterToPair("status", queryObject.getStatus()));
+    }
     
     localVarHeaderParams.putAll(additionalHeaders);
 
@@ -734,7 +741,9 @@ public class QueryApi extends BaseApi {
     Map<String, String> localVarCookieParams = new HashMap<String, String>();
     Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-    localVarQueryStringJoiner.add(queryObject.toUrlQueryString());
+    if (queryObject != null) {
+      localVarQueryStringJoiner.add(queryObject.toUrlQueryString());
+    }
     
     localVarHeaderParams.putAll(additionalHeaders);
 

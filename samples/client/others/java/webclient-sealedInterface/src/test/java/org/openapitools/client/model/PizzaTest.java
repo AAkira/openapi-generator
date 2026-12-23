@@ -81,4 +81,12 @@ class PizzaTest {
         // TODO: test atType
     }
 
+    /**
+     * Test the property 'pizzaSize'
+     */
+    @Test
+    void pizzaSizeTest() {
+        // TODO: test pizzaSize
+    }
+
 }

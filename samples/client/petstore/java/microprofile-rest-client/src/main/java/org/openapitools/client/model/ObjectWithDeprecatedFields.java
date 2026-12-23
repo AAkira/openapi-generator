@@ -16,7 +16,6 @@ import java.util.Objects;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.HashMap;
-import java.util.Locale;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,16 +37,19 @@ import javax.json.bind.annotation.JsonbCreator;
 public class ObjectWithDeprecatedFields  {
   
   @JsonbProperty("uuid")
-  private String uuid;
+  protected String uuid;
 
+  @Deprecated
   @JsonbProperty("id")
-  private BigDecimal id;
+  protected BigDecimal id;
 
+  @Deprecated
   @JsonbProperty("deprecatedRef")
-  private DeprecatedObject deprecatedRef;
+  protected DeprecatedObject deprecatedRef;
 
+  @Deprecated
   @JsonbProperty("bars")
-  private List<String> bars = null;
+  protected List<String> bars = null;
 
 
   /**
@@ -83,10 +85,12 @@ public class ObjectWithDeprecatedFields  {
   /**
    * Set id
    */
+  @Deprecated
   public void setId(BigDecimal id) {
     this.id = id;
   }
 
+  @Deprecated
   public ObjectWithDeprecatedFields id(BigDecimal id) {
     this.id = id;
     return this;
@@ -105,10 +109,12 @@ public class ObjectWithDeprecatedFields  {
   /**
    * Set deprecatedRef
    */
+  @Deprecated
   public void setDeprecatedRef(DeprecatedObject deprecatedRef) {
     this.deprecatedRef = deprecatedRef;
   }
 
+  @Deprecated
   public ObjectWithDeprecatedFields deprecatedRef(DeprecatedObject deprecatedRef) {
     this.deprecatedRef = deprecatedRef;
     return this;
@@ -127,10 +133,12 @@ public class ObjectWithDeprecatedFields  {
   /**
    * Set bars
    */
+  @Deprecated
   public void setBars(List<String> bars) {
     this.bars = bars;
   }
 
+  @Deprecated
   public ObjectWithDeprecatedFields bars(List<String> bars) {
     this.bars = bars;
     return this;
@@ -185,10 +193,7 @@ public class ObjectWithDeprecatedFields  {
    * (except the first line).
    */
   private static String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 }
 

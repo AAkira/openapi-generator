@@ -81,4 +81,28 @@ class BarTest {
         // TODO: test atType
     }
 
+    /**
+     * Test the property 'barPropA'
+     */
+    @Test
+    void barPropATest() {
+        // TODO: test barPropA
+    }
+
+    /**
+     * Test the property 'fooPropB'
+     */
+    @Test
+    void fooPropBTest() {
+        // TODO: test fooPropB
+    }
+
+    /**
+     * Test the property 'foo'
+     */
+    @Test
+    void fooTest() {
+        // TODO: test foo
+    }
+
 }

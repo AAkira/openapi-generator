@@ -8,6 +8,7 @@ export 'package:openapi/src/auth/basic_auth.dart';
 export 'package:openapi/src/auth/bearer_auth.dart';
 export 'package:openapi/src/auth/oauth.dart';
 
+export 'package:openapi/src/model/date.dart';
 
 export 'package:openapi/src/api/default_api.dart';
 

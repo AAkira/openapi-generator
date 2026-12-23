@@ -253,6 +253,34 @@ paths:
         - petstore_auth:
             - 'write:pets'
             - 'read:pets'
+  '/pet/byUuid/{uuid}':
+    get:
+      tags:
+        - pet
+      summary: Find pet by UUID
+      description: Returns a single pet identified by UUID
+      operationId: getPetByUuid
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: uuid
+          in: path
+          description: UUID of pet to return
+          required: true
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: successful operation
+          schema:
+            $ref: '#/definitions/Pet'
+        '400':
+          description: Invalid UUID supplied
+        '404':
+          description: Pet not found
+      security:
+        - api_key: []
   /pet/picture:
     get:
       tags:
@@ -952,3 +980,11 @@ definitions:
     enum:
       - 0
       - 1
+  Flags:
+    description: boolean array, covers the list of booleans deserializer
+    type: object
+    properties:
+      bits:
+        type: array
+        items:
+          type: boolean

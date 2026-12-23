@@ -20,7 +20,7 @@
 export const TestObjectType = {
     TEST1: 'TEST1',
     TEST2: 'TEST2',
-    unknown_default_open_api: '11184809'
+    unknown_default_open_api: '11184809',
 } as const;
 export type TestObjectType = typeof TestObjectType[keyof typeof TestObjectType];
 
@@ -45,10 +45,10 @@ export function TestObjectTypeFromJSONTyped(json: any, ignoreDiscriminator: bool
 }
 
 export function TestObjectTypeToJSON(value?: TestObjectType | null): any {
-    return value as any;
+    return TestObjectTypeToJSONTyped(value, false);
 }
 
-export function TestObjectTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): TestObjectType {
-    return value as TestObjectType;
+export function TestObjectTypeToJSONTyped(value?: TestObjectType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

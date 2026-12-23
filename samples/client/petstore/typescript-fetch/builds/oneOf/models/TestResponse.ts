@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { TestA } from './TestA';
 import {
     instanceOfTestA,
@@ -42,14 +43,13 @@ export function TestResponseFromJSONTyped(json: any, ignoreDiscriminator: boolea
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfTestA(json)) {
-        return TestAFromJSONTyped(json, true);
-    }
-    if (instanceOfTestB(json)) {
-        return TestBFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfTestA(json)) {
+            return TestAFromJSONTyped(json, true);
+        }
+        if (instanceOfTestB(json)) {
+            return TestBFromJSONTyped(json, true);
+        }
     }
     if (typeof json === 'string') {
         return json;
@@ -57,22 +57,21 @@ export function TestResponseFromJSONTyped(json: any, ignoreDiscriminator: boolea
     return {} as any;
 }
 
-export function TestResponseToJSON(json: any): any {
-    return TestResponseToJSONTyped(json, false);
+export function TestResponseToJSON(value?: TestResponse | null): any {
+    return TestResponseToJSONTyped(value, false);
 }
 
 export function TestResponseToJSONTyped(value?: TestResponse | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfTestA(value)) {
-        return TestAToJSON(value as TestA);
-    }
-    if (instanceOfTestB(value)) {
-        return TestBToJSON(value as TestB);
+    if (typeof value === 'object') {
+        if (instanceOfTestA(value)) {
+            return TestAToJSON(value as TestA);
+        }
+        if (instanceOfTestB(value)) {
+            return TestBToJSON(value as TestB);
+        }
     }
     if (typeof value === 'string') {
         return value;
